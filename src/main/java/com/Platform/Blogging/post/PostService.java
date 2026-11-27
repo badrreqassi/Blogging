@@ -61,7 +61,7 @@ public class PostService {
 
         private Post findPostOrThrow(Long id ){
          return this.postRepository.findById(id)
-                 .orElseThrow(()-> new PostNotFoundException(" Post with id "+ id +" are not found"));
+                 .orElseThrow(()-> new PostNotFoundException("Post with id "+ id +" are not found"));
 
     }
 

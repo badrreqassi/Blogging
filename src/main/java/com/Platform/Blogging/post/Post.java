@@ -1,5 +1,6 @@
 package com.Platform.Blogging.post;
 
+import com.Platform.Blogging.comment.Comment;
 import com.Platform.Blogging.tag.Tag;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Size;
@@ -40,6 +41,12 @@ public class Post {
             inverseJoinColumns = @JoinColumn(name = "tag_id")
     )
     private Set<Tag> tags = new HashSet<>();
+
+    @OneToMany(mappedBy = "post",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true)
+    private Set<Comment> comments = new HashSet<>();
+
 
     protected Post() {
     }
@@ -93,6 +100,18 @@ public class Post {
     public void setTags(Set<Tag> newTags) {
         tags.clear();
         tags.addAll(newTags);
+    }
+    public Set<Comment> getComments() {
+        return Collections.unmodifiableSet(comments);
+    }
+    public void addComment(Comment item) {
+        comments.add(item);
+        item.setPost(this);
+    }
+
+    public void removeComment(Comment item) {
+        comments.remove(item);
+        item.setPost(null);
     }
 
 }
