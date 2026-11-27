@@ -25,8 +25,7 @@ public class CommentService {
          Post post =  this.postRepository.findById(postId).orElseThrow(()-> new PostNotFoundException("Post with id "+ postId +" are not found"));
          Comment saveComment  = new Comment(request.author(), request.content());
          post.addComment(saveComment);
-         postRepository.save(post);
-         Comment postComment =  commentRepository.findCommentByPost_Id(postId);
+         Comment postComment =  commentRepository.save(saveComment);
          return  commentMapper.toDTO(postComment);
     }
 }
