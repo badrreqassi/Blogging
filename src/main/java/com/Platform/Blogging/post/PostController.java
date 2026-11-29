@@ -1,6 +1,10 @@
 package com.Platform.Blogging.post;
 
+import com.Platform.Blogging.comment.CommentService;
+import com.Platform.Blogging.comment.CommentsResponse;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -15,9 +19,9 @@ import java.util.UUID;
 public class PostController {
     private final PostService postService;
 
-    public PostController(PostService postService){
+    public PostController(PostService postService , CommentService commentService){
         this.postService = postService;
-     }
+      }
 
      @PostMapping
     public ResponseEntity<PostResponse> createPost(@Valid @RequestBody PostRequest request) {
@@ -57,6 +61,7 @@ public class PostController {
         return ResponseEntity.noContent().build();
 
     }
+
 
 
 }

@@ -1,11 +1,15 @@
 package com.Platform.Blogging.comment;
 
+import com.Platform.Blogging.common.PaginatedResponse;
 import com.Platform.Blogging.post.Post;
 import com.Platform.Blogging.post.PostNotFoundException;
 import com.Platform.Blogging.post.PostRepository;
-import com.Platform.Blogging.post.PostService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Optional;
 
 @Service
 public class CommentService {
@@ -19,12 +23,30 @@ public class CommentService {
         this.postRepository =postRepository;
         this.commentMapper =commentMapper;
     }
-    // create Comment of post
+
+    @Transactional(readOnly = true)
+    public CommentsResponse getComment( Long id){
+         return this.getCommentOrThrow(id);
+    }
+
     @Transactional
-    public CommentsResponse CreateCommentPost(CommentRequest request , Long postId){
+    public CommentsResponse createComment(CommentRequest request , Long postId){
          Post post =  this.postRepository.findById(postId).orElseThrow(()-> new PostNotFoundException("Post with id "+ postId +" are not found"));
          Comment saveComment  = new Comment(request.author(), request.content());
          post.addComment(saveComment);
          return  commentMapper.toDTO(commentRepository.save(saveComment));
     }
+    @Transactional(readOnly = true)
+    public PaginatedResponse<CommentsResponse> getAllCommentByPostId(Long postId, Pageable pageable ){
+       Optional<Post> p = postRepository.findById(postId);
+       if(p.isEmpty())  return  PaginatedResponse.from( Page.empty());
+        Page<Comment> listComment = commentRepository.findAllByPost_Id(postId,pageable);
+        return PaginatedResponse.from(listComment.map(commentMapper::toDTO));
+    }
+
+    private CommentsResponse getCommentOrThrow( Long id){
+        Comment comment = this.commentRepository.findById(id).orElseThrow(()->new CommentNotFoundException("Comment with id "+id+" are not found"));
+        return commentMapper.toDTO(comment);
+    }
+
 }
