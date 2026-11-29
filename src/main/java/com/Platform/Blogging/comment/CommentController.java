@@ -27,7 +27,7 @@ public class CommentController {
     public ResponseEntity<CommentsResponse> createComment(@PathVariable() Long id, @Valid @RequestBody CommentRequest request) {
         CommentsResponse comment = this.commentService.createComment(request , id);
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
-                .path("/{id}")
+                .path("/posts/comments/{id}")
                 .buildAndExpand(comment.id())
                 .toUri();
         return ResponseEntity.created(location)
@@ -40,7 +40,7 @@ public class CommentController {
                 .header("X-Request-Id", UUID.randomUUID().toString()).body(comment);
     }
     @GetMapping("{id}/all")
-    public ResponseEntity<PaginatedResponse<CommentsResponse>> getAllPost(@PathVariable() Long id,  @PageableDefault(page = 0, size = 5, sort = "title", direction = Sort.Direction.ASC) Pageable pageable) {
+    public ResponseEntity<PaginatedResponse<CommentsResponse>> getAllPost(@PathVariable() Long id,  @PageableDefault(page = 0, size = 5, sort = "createdAt", direction = Sort.Direction.ASC) Pageable pageable) {
         PaginatedResponse<CommentsResponse> commentsResponse = this.commentService.getAllCommentByPostId(id,pageable);
         return ResponseEntity.ok()
                 .header("X-Request-Id", UUID.randomUUID().toString()).body(commentsResponse);
