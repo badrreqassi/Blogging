@@ -27,7 +27,7 @@ public class CommentController {
     public ResponseEntity<CommentsResponse> createComment(@PathVariable() Long id, @Valid @RequestBody CommentRequest request) {
         CommentsResponse comment = this.commentService.createComment(request , id);
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
-                .path("/posts/comments/{id}")
+                .path("/{id}")
                 .buildAndExpand(comment.id())
                 .toUri();
         return ResponseEntity.created(location)
