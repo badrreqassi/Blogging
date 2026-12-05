@@ -45,4 +45,9 @@ public class CommentController {
         return ResponseEntity.ok()
                 .header("X-Request-Id", UUID.randomUUID().toString()).body(commentsResponse);
     }
+    @DeleteMapping("{id}/post/{postId}")
+    public ResponseEntity<PaginatedResponse<CommentsResponse>> getAllPost(@PathVariable() Long id,  @PathVariable() Long postId) {
+       this.commentService.deleteCommentOfPost(id,postId);
+        return ResponseEntity.noContent().build();
+    }
 }
