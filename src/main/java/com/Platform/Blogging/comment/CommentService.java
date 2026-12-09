@@ -43,11 +43,11 @@ public class CommentService {
         Page<Comment> listComment = commentRepository.findAllByPost_Id(postId,pageable);
         return PaginatedResponse.from(listComment.map(commentMapper::toDTO));
     }
+
+    @Transactional
     public void deleteCommentOfPost(Long commentId , Long postId){
-        Post post =  this.postRepository.findById(postId).orElseThrow(()-> new PostNotFoundException("Post with id "+ postId +" are not found"));
-        Comment comment = getCommentOrThrow(commentId);
-        Optional<Comment> isBelong = Optional.of(this.commentRepository.findAllByIdAndPost_Id(commentId, postId).orElseThrow(() -> new PostNotFoundException(" Comment with id "+commentId+" are not belong to Post with id " + postId )));
-        commentRepository.delete(comment);
+        Comment isBelong = this.commentRepository.findAllByIdAndPost_Id(commentId, postId).orElseThrow(() -> new PostNotFoundException(" Comment with id "+commentId+" are not belong to Post with id " + postId ));
+        commentRepository.delete(isBelong);
     }
 
     private Comment getCommentOrThrow( Long id){
