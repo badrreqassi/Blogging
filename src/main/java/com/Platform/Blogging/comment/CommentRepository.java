@@ -11,6 +11,6 @@ import java.util.Optional;
 public interface CommentRepository extends JpaRepository<Comment , Long> {
     Page<Comment> findAllByPost_Id(Long postId, Pageable pageable);
 
-    Optional<Comment> findAllByIdAndPost_Id(Long id, Long postId);
+    Optional<Comment> findByIdAndPost_Id(Long id, Long postId);
 
 }

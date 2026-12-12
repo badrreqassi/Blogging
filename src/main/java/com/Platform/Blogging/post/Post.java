@@ -1,5 +1,6 @@
 package com.Platform.Blogging.post;
 
+import com.Platform.Blogging.author.Author;
 import com.Platform.Blogging.comment.Comment;
 import com.Platform.Blogging.tag.Tag;
 import jakarta.persistence.*;
@@ -48,6 +49,10 @@ public class Post {
     private Set<Comment> comments = new HashSet<>();
 
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "anthor_id", nullable = false)
+    private Author author;
+
     protected Post() {
     }
 
@@ -86,6 +91,14 @@ public class Post {
         this.category = category;
     }
 
+    public Author getAuthor() {
+        return author;
+    }
+
+    public void setAuthor(Author author) {
+        this.author = author;
+    }
+
     public Instant getCreatedAt() {
         return createdAt;
     }
@@ -113,5 +126,15 @@ public class Post {
         comments.remove(item);
         item.setPost(null);
     }
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Author other)) return false;
+        return id != null && id.equals(other.getId());
+    }
+
+    @Override
+    public int hashCode() { return getClass().hashCode(); }
+
 
 }

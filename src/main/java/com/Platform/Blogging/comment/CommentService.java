@@ -46,7 +46,7 @@ public class CommentService {
 
     @Transactional
     public void deleteCommentOfPost(Long commentId , Long postId){
-        Comment isBelong = this.commentRepository.findAllByIdAndPost_Id(commentId, postId).orElseThrow(() -> new PostNotFoundException(" Comment with id "+commentId+" are not belong to Post with id " + postId ));
+        Comment isBelong = this.commentRepository.findByIdAndPost_Id(commentId, postId).orElseThrow(() -> new CommentNotFoundException(" Comment with id "+commentId+" are not belong to Post with id " + postId ));
         commentRepository.delete(isBelong);
     }
 

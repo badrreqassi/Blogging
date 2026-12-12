@@ -34,13 +34,13 @@ public class CommentController {
                 .header("X-Request-Id", UUID.randomUUID().toString()).body(comment);
     }
     @GetMapping("/{id}")
-    public ResponseEntity<CommentsResponse> getPostById(@PathVariable Long id) {
+    public ResponseEntity<CommentsResponse> getComment(@PathVariable Long id) {
         CommentsResponse comment = this.commentService.getComment(id);
         return ResponseEntity.ok()
                 .header("X-Request-Id", UUID.randomUUID().toString()).body(comment);
     }
     @GetMapping("{id}/all")
-    public ResponseEntity<PaginatedResponse<CommentsResponse>> getAllPost(@PathVariable() Long id,  @PageableDefault(page = 0, size = 5, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
+    public ResponseEntity<PaginatedResponse<CommentsResponse>> getAllCommentOfPost(@PathVariable() Long id,  @PageableDefault(page = 0, size = 5, sort = "createdAt", direction = Sort.Direction.DESC) Pageable pageable) {
         PaginatedResponse<CommentsResponse> commentsResponse = this.commentService.getAllCommentByPostId(id,pageable);
         return ResponseEntity.ok()
                 .header("X-Request-Id", UUID.randomUUID().toString()).body(commentsResponse);
